@@ -1,0 +1,61 @@
+:root {
+  --bg-1: #0f1115;
+  --bg-2: #1c1f26;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(
+    ellipse at center,
+    var(--bg-2) 0%,
+    var(--bg-1) 100%
+  );
+  overflow-x: hidden;
+}
+/* Total scroll track: 4 layar x 100vh = 12 jam (1 layar = 3 jam) */
+.scroll-track {
+  position: relative;
+  height: 1000vh;
+  width: 100%;
+}
+.pin-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.clock-wrap {
+  position: relative;
+  width: min(78vw, 78vh * 1.48047);
+  aspect-ratio: 900 / 607.92;
+  filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.55));
+}
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+.layer-base {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.layer-jam {
+  transform-origin: 50% 49.3465%;
+  will-change: transform;
+}
+.layer-menit {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
